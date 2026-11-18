@@ -2,7 +2,7 @@ package edu.utsa.cs3443.trifecta;
 
 import edu.utsa.cs3443.trifecta.modules.Bet;
 import edu.utsa.cs3443.trifecta.modules.Better;
-import edu.utsa.cs3443.trifecta.modules.Games;
+import edu.utsa.cs3443.trifecta.modules.Game;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
@@ -15,12 +15,12 @@ public class BetController {
      */
     private ArrayList<Bet> bets;
     private ArrayList<Better> better;
-    private ArrayList<Games> games;
+    private ArrayList<Game> games;
 
     /**
      * Constructor for BetController Class
      */
-    public BetController(ArrayList<Bet> bets, ArrayList<Better> better, ArrayList<Games> games) {
+    public BetController(ArrayList<Bet> bets, ArrayList<Better> better, ArrayList<Game> games) {
         this.bets = bets;
         this.better = better;
         this.games = games;
@@ -37,7 +37,7 @@ public class BetController {
         return better;
     }
 
-    public ArrayList<Games> getGames() {
+    public ArrayList<Game> getGames() {
         return games;
     }
 
