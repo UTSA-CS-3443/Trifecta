@@ -14,7 +14,12 @@ public class User {
      * Constructor for User Class
      */
     public User(String userID, String userName, String userEmail, String userPassword, String DOB) {
-
+        //filled constructor with variables to be mapped to
+        this.userID = userID;
+        this.userName = userName;
+        this.userEmail = userEmail;
+        this.userPassword = userPassword;
+        this.DOB = DOB;
     }
 
     /**
@@ -22,7 +27,7 @@ public class User {
      */
     public String getUserID() {
         return userID;
-    };
+    } //removed excess semicolon
 
     public String getUserName() {
         return userName;

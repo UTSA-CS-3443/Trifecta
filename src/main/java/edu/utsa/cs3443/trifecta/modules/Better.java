@@ -15,6 +15,9 @@ public class Better extends User {
      * Constructor for Better Class
      */
     public Better(String userID, String userName, String userEmail, String userPassword, String DOB, PaymentMethod paymentMethod) {
-        super(userID, userName, userEmail, userPassword, DOB);
+        //added payment method variable to the super
+        super(userID, userName, userEmail, userPassword, DOB, paymentMethod);
+        this.paymentMethod = paymentMethod;                     // Better's own field
+        this.bets = new ArrayList<>();
     }
 }

@@ -29,7 +29,14 @@ public class Bet {
      * Constructor for Bet Class
      */
     public Bet(String betID, String betPlaced, String betOdds){
-
+        this.betID = betID;
+        this.betPlaced = betPlaced;
+        this.betOdds = betOdds;
+        this.better = better;
+        this.games = games;
+        this.paymentRecord = paymentRecord;
+        this.dateTime = LocalDateTime.now();   // the bet is placed when it's created
+        this.betStatus = BetStatus.PENDING;    // every new bet starts as pending
     }
 
 }

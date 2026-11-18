@@ -14,7 +14,10 @@ public class CreditCard implements PaymentMethod {
      *Constructor for CreditCard Class
      */
     public CreditCard(String cardHolderName, String cardNumber, String cvc, String expirationDate) {
-
+        this.cardHolderName = cardHolderName;
+        this.cardNumber = cardNumber;
+        this.cvc = cvc;
+        this.expirationDate = expirationDate;
     }
 
     @Override
