@@ -9,17 +9,24 @@ public class Games {
     private String gameName;
     private String gameDate;
     private String gameTeams;
-    private int touchdowns;
+    private String touchdowns;
     private String players;
-    private boolean playerStatus;
+    private String playerStatus;
     private GameStatus gameStatus;
 
 
     /**
      * Constructor for Games class
      */
-    public Games(String gamesID, String gameName, String gameDate, String gameTeams, int touchdowns, String players) {
-
+    public Games(String gamesID, String gameName, String gameDate, String gameTeams, String touchdowns, String players, String playerStatus) {
+        this.gamesID = gamesID;
+        this.gameName = gameName;
+        this.gameDate = gameDate;
+        this.gameTeams = gameTeams;
+        this.touchdowns = touchdowns;
+        this.players = players;
+        this.playerStatus = playerStatus;
+        this.gameStatus = GameStatus.SCHEDULED;
     }
 
     /**
@@ -41,7 +48,7 @@ public class Games {
         return gameTeams;
     }
 
-    public int getTouchdowns() {
+    public String getTouchdowns() {
         return touchdowns;
     }
 
@@ -49,7 +56,7 @@ public class Games {
         return players;
     }
 
-    public boolean isPlayerStatus() {
+    public String getPlayerStatus() {
         return playerStatus;
     }
 
@@ -57,38 +64,40 @@ public class Games {
         return gameStatus;
     }
 
-    public void setGamesID(String gamesID) {
-        this.gamesID = gamesID;
-    }
-
-    public void setGameName(String gameName) {
-        this.gameName = gameName;
-    }
-
-    public void setGameDate(String gameDate) {
-        this.gameDate = gameDate;
-    }
-
-    public void setGameTeams(String gameTeams) {
-        this.gameTeams = gameTeams;
-    }
-
-    public void setTouchdowns(int touchdowns) {
+    public void setTouchdowns(String touchdowns) {
         this.touchdowns = touchdowns;
     }
 
-    public void setPlayers(String players) {
-        this.players = players;
-    }
-
-    public void setPlayerStatus(boolean playerStatus) {
-        this.playerStatus = playerStatus;
-    }
-
-    public void setGameStatus(GameStatus gameStatus) {
+    public void updateGameStatus(GameStatus gameStatus) {
+        if (gameStatus == null) {
+            throw new IllegalArgumentException("Game status cannot be null");
+        }
         this.gameStatus = gameStatus;
     }
 
+    public String determineWinner() {
+        if (gameStatus != GameStatus.COMPLETED || gameTeams == null || touchdowns == null) {
+            return "UNDETERMINED";
+        }
+        String[] teams = gameTeams.split("(?i)\\s+vs\\.?\\s+");
+        String[] scores = touchdowns.split("-");
+        if (teams.length != 2 || scores.length != 2) {
+            return "UNDETERMINED";
+        }
+        try {
+            int first = Integer.parseInt(scores[0].trim());
+            int second = Integer.parseInt(scores[1].trim());
+            if (first > second) {
+                return teams[0].trim();
+            }
+            if (first < second) {
+                return teams[1].trim();
+            }
+            return "TIE";
+        }catch (NumberFormatException e) {
+            return "UNDETERMINED";
+        }
+    }
 
     /**
      *toString
@@ -96,15 +105,6 @@ public class Games {
 
     @Override
     public String toString() {
-        return "Games{" +
-                "gamesID='" + gamesID + '\'' +
-                ", gameName='" + gameName + '\'' +
-                ", gameDate='" + gameDate + '\'' +
-                ", gameTeams='" + gameTeams + '\'' +
-                ", touchdowns=" + touchdowns +
-                ", players='" + players + '\'' +
-                ", playerStatus=" + playerStatus +
-                ", gameStatus=" + gameStatus +
-                '}';
+        return gamesID + " - " + gameName + " (" + gameTeams + ", " + gameDate + ", " + gameStatus + ")";
     }
 }

@@ -6,23 +6,21 @@ public class CreditCard implements PaymentMethod {
      *Attributes for CreditCard Class
      */
     private String cardHolderName;
-    private String cardNumber;
-    private String cvc;
+    private String lastFourOfCardNumber;
     private String expirationDate;
 
     /**
      *Constructor for CreditCard Class
      */
-    public CreditCard(String cardHolderName, String cardNumber, String cvc, String expirationDate) {
+    public CreditCard(String cardHolderName, String lastFourOfCardNumber, String expirationDate) {
         this.cardHolderName = cardHolderName;
-        this.cardNumber = cardNumber;
-        this.cvc = cvc;
+        this.lastFourOfCardNumber = lastFourOfCardNumber;
         this.expirationDate = expirationDate;
     }
 
     @Override
     public boolean processPayment(double amount) {
-        return false;
+        return amount > 0 && lastFourOfCardNumber != null && lastFourOfCardNumber.matches("\\d{4}");
     }
 
     /**
@@ -33,11 +31,7 @@ public class CreditCard implements PaymentMethod {
     }
 
     public String getCardNumber() {
-        return cardNumber;
-    }
-
-    public String getCvc() {
-        return cvc;
+        return lastFourOfCardNumber;
     }
 
     public String getExpirationDate() {
@@ -49,11 +43,7 @@ public class CreditCard implements PaymentMethod {
     }
 
     public void setCardNumber(String cardNumber) {
-        this.cardNumber = cardNumber;
-    }
-
-    public void setCvc(String cvc) {
-        this.cvc = cvc;
+        this.lastFourOfCardNumber = lastFourOfCardNumber;
     }
 
     public void setExpirationDate(String expirationDate) {

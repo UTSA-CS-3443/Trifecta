@@ -15,10 +15,11 @@ public class PaymentRecord {
     /**
      * Constructor for PaymentRecord Class
      */
-    public PaymentRecord(String paymentID, double paymentAmount, LocalDateTime paymentDate, PaymentMethod transaction) {
+    public PaymentRecord(String paymentID, double paymentAmount, LocalDateTime paymentDate, boolean paymentSuccessful, PaymentMethod transaction) {
         this.paymentID = paymentID;
         this.paymentAmount = paymentAmount;
         this.paymentDate = paymentDate;
+        this.paymentSuccessful = paymentSuccessful;
         this.transaction = transaction;
     }
 
