@@ -124,7 +124,7 @@ public class BetManager {
     }
 
     public Bet setupNewBet(Better better, Games games){
-        if (better != null && games != null) {
+        if (better == null || games == null) {
             throw new IllegalArgumentException("Better and game are required.");
         }
         if (games.getGameStatus() != GameStatus.SCHEDULED) {
@@ -171,7 +171,7 @@ public class BetManager {
             throw new IllegalStateException("Game must be completed before settling bets.");
         }
         String winner = game.determineWinner();
-        if (winner.equals("UNDECIDED")) {
+        if (winner.equals("UNDETERMINED")) {
             throw new IllegalStateException("Game result could not be determined.");
         }
 

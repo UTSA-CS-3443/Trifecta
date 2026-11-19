@@ -17,9 +17,9 @@ public class Better extends User {
      */
     public Better(String userID, String userName, String userEmail, String userPassword, String DOB, PaymentMethod paymentMethod) {
         super(userID, userName, userEmail, userPassword, DOB);
-        this.paymentMethod = paymentMethod = (paymentMethod == null) ? null : paymentMethod;
         this.betHistory = new ArrayList<>();
         this.wallet = new Wallet(userID, 0.0, this);
+        this.paymentMethod = (paymentMethod == null) ? this.wallet : paymentMethod;
     }
 
     public boolean cancelBet(Bet bet) {
@@ -48,7 +48,7 @@ public class Better extends User {
     }
 
     public void updatePaymentHistory(PaymentMethod paymentMethod) {
-        if (paymentMethod != null) {
+        if (paymentMethod == null) {
             throw new IllegalArgumentException("PaymentRecord cannot be null");
         }
         this.paymentMethod = paymentMethod;
