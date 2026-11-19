@@ -26,6 +26,22 @@ public class BetController {
         this.games = games;
     }
 
+    public void loadBetters() {
+        // TODO: read betters from your data source (e.g., a CSV file) and add them to betters
+    }
+
+    public void loadGames() {
+        // TODO: read games from your data source (e.g., a CSV file) and add them to games
+    }
+
+    public void addBetter(Better better) {
+        better.add(better);
+    }
+
+    public void addGames(Games game) {
+        games.add(game);
+    }
+
     /**
      * Getters
      */
@@ -39,6 +55,15 @@ public class BetController {
 
     public ArrayList<Games> getGames() {
         return games;
+    }
+
+    public ArrayList<Games> findAvailableGames() {
+        ArrayList<Games> available = new ArrayList<>();
+        for (Games g : games) {
+            // TODO: replace with your real availability check (e.g., g.isAvailable())
+            available.add(g);
+        }
+        return available;
     }
 
     @FXML

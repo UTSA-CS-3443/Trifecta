@@ -15,4 +15,8 @@ public class Wallet {
     public  Wallet(String walletID, double balance, Better owner) {
 
     }
+
+    public void deposit(double v) {
+
+    }
 }
