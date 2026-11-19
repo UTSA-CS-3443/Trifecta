@@ -1,0 +1,7 @@
+gamesID,gameName,gameDate,gameTeams,touchdowns,players,playerStatus,gameStatus
+G001,Sample Game 1,2026-11-26,Cowboys vs Eagles,0-0,Player 1 and Player 2,Active,SCHEDULED
+G002,Sample Game 2,2026-11-29,Chiefs vs Bills,0-0,Player 3 and Player 4,Active,SCHEDULED
+G003,Sample Game 3,2026-12-06,Packers vs Bears,0-0,Player 5 and Player 6,Active,SCHEDULED
+G004,Sample Game 4,2026-12-13,Ravens vs Steelers,0-0,Player 7 and Player 8,Active,SCHEDULED
+G005,Sample Game 5,2026-12-20,49ers vs Seahawks,0-0,Player 9 and Player 10,Active,SCHEDULED
+G006,Sample Game 6,2026-12-27,Lions vs Vikings,0-0,Player 11 and Player 12,Active,SCHEDULED

@@ -47,8 +47,16 @@ public class LoginController {
         messageText.setFill(Color.GREEN);
         messageText.setText("Welcome, " + user.getUserName() + "!");
 
-        // TODO: when your main/bet screen is ready, switch to it here, e.g.
-        // switchScene(event, "bet-screen.fxml", "Trifecta");
+        try {
+            FXMLLoader loader = new FXMLLoader(TrifectaApplication.class.getResource("dashboard-screen.fxml"));
+            Scene scene = new Scene(loader.load(), 500, 450);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setTitle("Trifecta");
+            stage.setScene(scene);
+        } catch (IOException e) {
+            showError("Could not open the dashboard.");
+            e.printStackTrace();
+        }
     }
 
     /**
