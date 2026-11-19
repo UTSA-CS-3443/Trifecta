@@ -1,15 +1,6 @@
 package edu.utsa.cs3443.trifecta.modules;
 
 public class Games {
-    /**
-     * Enumeration GameStatus
-     */
-    enum GameStatus {
-        SCHEDULED,
-        IN_PROGRESS,
-        COMPLETED,
-        CANCELLED
-    }
 
     /**
      * Attributes for the Games Class
