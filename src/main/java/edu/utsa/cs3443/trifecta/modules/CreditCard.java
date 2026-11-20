@@ -43,7 +43,7 @@ public class CreditCard implements PaymentMethod {
     }
 
     public void setCardNumber(String cardNumber) {
-        this.lastFourOfCardNumber = lastFourOfCardNumber;
+        this.lastFourOfCardNumber = cardNumber;
     }
 
     public void setExpirationDate(String expirationDate) {
