@@ -2,17 +2,16 @@ package edu.utsa.cs3443.trifecta;
 
 import edu.utsa.cs3443.trifecta.modules.User;
 import edu.utsa.cs3443.trifecta.modules.UserStore;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -75,8 +74,14 @@ public class SignUpController {
         }
 
         messageText.setFill(Color.GREEN);
-        messageText.setText("Account created! You can now sign in.");
+        messageText.setText("Account created! Returning to login...");
         clearForm();
+
+        // Grab the window now, then switch after a short pause so the message is visible.
+        Stage stage = SceneSwitcher.stageOf(messageText);
+        PauseTransition pause = new PauseTransition(Duration.seconds(1.5));
+        pause.setOnFinished(e -> goToLogin(stage));
+        pause.play();
     }
 
     /**
@@ -84,14 +89,14 @@ public class SignUpController {
      */
     @FXML
     protected void handleBackToLogin(ActionEvent event) {
+        goToLogin(SceneSwitcher.stageOf(messageText));
+    }
+
+    private void goToLogin(Stage stage) {
         try {
-            FXMLLoader loader = new FXMLLoader(TrifectaApplication.class.getResource("../../../../../../../../../../login-screen.fxml"));
-            Scene scene = new Scene(loader.load(), 400, 350);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setTitle("Login");
-            stage.setScene(scene);
+            SceneSwitcher.switchTo(stage, "login-screen.fxml", "Login", 400, 350);
         } catch (IOException e) {
-            showError("Could not open the login screen.");
+            showError(e.getMessage());
             e.printStackTrace();
         }
     }

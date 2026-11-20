@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.utsa.cs3443.trifecta.LiveGameController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+
+    <!-- Top bar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Dashboard" onAction="#handleBack"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" text="LIVE" style="-fx-text-fill: #c62828; -fx-font-weight: bold;"/>
+        <Button fx:id="pauseButton" text="Pause" onAction="#handlePause"/>
+        <Button fx:id="speedButton" text="Speed: 1x" onAction="#handleSpeed"/>
+        <Button text="Sim to End" onAction="#handleSimToEnd"/>
+    </HBox>
+
+    <!-- Scoreboard: AWAY score | clock | score HOME -->
+    <HBox spacing="20" alignment="CENTER"
+          style="-fx-background-color: #1b1f2a; -fx-background-radius: 6;">
+        <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+        </padding>
+        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+            <Label fx:id="awayTeamLabel" text="AWAY" style="-fx-text-fill: #9db4ff;">
+                <font><Font name="System Bold" size="18.0"/></font>
+            </Label>
+            <Label fx:id="awayScoreLabel" text="0" style="-fx-text-fill: white;">
+                <font><Font name="System Bold" size="40.0"/></font>
+            </Label>
+        </VBox>
+        <VBox alignment="CENTER" spacing="4">
+            <Label fx:id="clockLabel" text="Q1 15:00" style="-fx-text-fill: white;">
+                <font><Font size="18.0"/></font>
+            </Label>
+            <Label fx:id="situationLabel" text="" style="-fx-text-fill: #cfd3dc;"/>
+        </VBox>
+        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+            <Label fx:id="homeTeamLabel" text="HOME" style="-fx-text-fill: #ff9aa5;">
+                <font><Font name="System Bold" size="18.0"/></font>
+            </Label>
+            <Label fx:id="homeScoreLabel" text="0" style="-fx-text-fill: white;">
+                <font><Font name="System Bold" size="40.0"/></font>
+            </Label>
+        </VBox>
+    </HBox>
+
+    <!-- Win probability bar -->
+    <Label text="Win Probability">
+        <font><Font name="System Bold" size="14.0"/></font>
+    </Label>
+    <GridPane prefHeight="22" minHeight="22">
+        <columnConstraints>
+            <ColumnConstraints fx:id="awayBarColumn" percentWidth="50"/>
+            <ColumnConstraints fx:id="homeBarColumn" percentWidth="50"/>
+        </columnConstraints>
+        <Region GridPane.columnIndex="0" maxWidth="Infinity" maxHeight="Infinity"
+                style="-fx-background-color: #3b5bdb;"/>
+        <Region GridPane.columnIndex="1" maxWidth="Infinity" maxHeight="Infinity"
+                style="-fx-background-color: #d6455a;"/>
+    </GridPane>
+    <HBox>
+        <Label fx:id="awayProbLabel" text="AWAY 50.0%  ·  Odds 1.90"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="homeProbLabel" text="HOME 50.0%  ·  Odds 1.90"/>
+    </HBox>
+
+    <!-- Home win % over the game, like ESPN's chart -->
+    <LineChart fx:id="winProbChart" createSymbols="false" legendVisible="false"
+               animated="false" prefHeight="200" minHeight="160">
+        <xAxis>
+            <NumberAxis fx:id="playAxis" tickLabelsVisible="false" tickMarkVisible="false"
+                        minorTickVisible="false" forceZeroInRange="true"/>
+        </xAxis>
+        <yAxis>
+            <NumberAxis fx:id="probAxis" autoRanging="false" lowerBound="0" upperBound="100"
+                        tickUnit="25"/>
+        </yAxis>
+    </LineChart>
+
+    <!-- Play-by-play feed, newest on top -->
+    <Label text="Play-by-Play">
+        <font><Font name="System Bold" size="14.0"/></font>
+    </Label>
+    <ListView fx:id="playFeed" VBox.vgrow="ALWAYS" prefHeight="150"/>
+</VBox>

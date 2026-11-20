@@ -4,14 +4,10 @@ import edu.utsa.cs3443.trifecta.modules.User;
 import edu.utsa.cs3443.trifecta.modules.UserStore;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -44,11 +40,8 @@ public class LoginController {
             return;
         }
 
-        messageText.setFill(Color.GREEN);
-        messageText.setText("Welcome, " + user.getUserName() + "!");
-
-        // TODO: when your main/bet screen is ready, switch to it here, e.g.
-        // switchScene(event, "bet-screen.fxml", "Trifecta");
+        // Logged in: open the dashboard (bigger window to fit the games table).
+        goTo("dashboard-screen.fxml", "Trifecta - Dashboard", 800, 550);
     }
 
     /**
@@ -56,27 +49,20 @@ public class LoginController {
      */
     @FXML
     protected void handleGoToSignUp(ActionEvent event) {
-        switchScene(event, "signup-screen.fxml", "Sign Up");
+        goTo("signup-screen.fxml", "Sign Up", 400, 450);
+    }
+
+    private void goTo(String fxmlFile, String title, double width, double height) {
+        try {
+            SceneSwitcher.switchTo(SceneSwitcher.stageOf(messageText), fxmlFile, title, width, height);
+        } catch (IOException e) {
+            showError(e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     private void showError(String message) {
         messageText.setFill(Color.FIREBRICK);
         messageText.setText(message);
-    }
-
-    /**
-     * Loads another FXML file into the same window.
-     */
-    private void switchScene(ActionEvent event, String fxmlFile, String title) {
-        try {
-            FXMLLoader loader = new FXMLLoader(TrifectaApplication.class.getResource(fxmlFile));
-            Scene scene = new Scene(loader.load(), 400, 450);
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.setTitle(title);
-            stage.setScene(scene);
-        } catch (IOException e) {
-            showError("Could not open " + fxmlFile);
-            e.printStackTrace();
-        }
     }
 }

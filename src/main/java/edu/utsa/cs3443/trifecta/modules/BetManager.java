@@ -11,7 +11,7 @@ import java.util.List;
 public class BetManager {
 
     private String BETTER_FILENAME = "";
-    private String GAMES_FILENAME = "";
+    private String GAMES_FILENAME = Games.DEFAULT_GAMES_FILE;
 
     private ArrayList<Bet> bets;
     private ArrayList<Better> better;
@@ -46,25 +46,19 @@ public class BetManager {
         }
     }
 
+    /**
+     * Loads games from data/gamefile.csv.
+     */
     public void loadGames(){
         loadGames(GAMES_FILENAME);
     }
 
+    /**
+     * Loads games from the given CSV. Parsing lives in Games so the column layout is in one place.
+     */
     public void loadGames(String filename){
-        for (String[] f : readCsv(filename)) {
-            if (f.length < 7) {
-                System.err.println("Skipping Game row: " + String.join(",", f));
-                continue;
-            }
-            try {
-                Games games = new Games(f[0], f[1], f[2], f[3], f[4], f[5], f[6]);
-                if (f.length > 7 && !f[7].isEmpty()) {
-                    games.updateGameStatus(GameStatus.valueOf(f[7].toUpperCase()));
-                }
-                addGames(games);
-            }catch (NumberFormatException e){
-                System.err.println("Skipping game with bad status " + String.join(",", f));
-            }
+        for (Games game : Games.loadGames(filename)) {
+            addGames(game);
         }
     }
 
@@ -75,7 +69,7 @@ public class BetManager {
             for (int i=1; i<lines.size(); i++) {
                 String line = lines.get(i).trim();
                 if (line.isEmpty()) {
-                  continue;
+                    continue;
                 }
                 String[] fields = line.split(",", -1);
                 for (int j = 0; j < fields.length; j++) {
@@ -171,7 +165,8 @@ public class BetManager {
             throw new IllegalStateException("Game must be completed before settling bets.");
         }
         String winner = game.determineWinner();
-        if (winner.equals("UNDECIDED")) {
+        // Must match the string Games.determineWinner() actually returns.
+        if (winner.equals("UNDETERMINED")) {
             throw new IllegalStateException("Game result could not be determined.");
         }
 
