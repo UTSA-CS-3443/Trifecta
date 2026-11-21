@@ -252,6 +252,10 @@ public class Games {
         return gameStatus;
     }
 
+    /**
+     * Function to update game status
+     * @param gameStatus
+     */
     public void updateGameStatus(GameStatus gameStatus) {
         if (gameStatus == null) {
             throw new IllegalArgumentException("Game status cannot be null");

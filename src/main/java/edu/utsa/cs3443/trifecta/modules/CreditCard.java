@@ -18,6 +18,11 @@ public class CreditCard implements PaymentMethod {
         this.expirationDate = expirationDate;
     }
 
+    /**
+     * Function to process payment to either better or us
+     * @param amount
+     * @return
+     */
     @Override
     public boolean processPayment(double amount) {
         return amount > 0 && lastFourOfCardNumber != null && lastFourOfCardNumber.matches("\\d{4}");

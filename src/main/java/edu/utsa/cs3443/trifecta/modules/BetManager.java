@@ -10,15 +10,23 @@ import java.util.List;
 
 public class BetManager {
 
+    /**
+     * Attributes for the BetManager Class
+     */
     private String BETTER_FILENAME = "";
     private String GAMES_FILENAME = Games.DEFAULT_GAMES_FILE;
-
     private ArrayList<Bet> bets;
     private ArrayList<Better> better;
     private ArrayList<Games> games;
     private int nextBetNumber;
     private int nextPaymentNumber = 1;
 
+    /**
+     * Constructor for BetManager Class
+     * @param bets
+     * @param better
+     * @param games
+     */
     public BetManager(ArrayList<Bet> bets, ArrayList<Better> better, ArrayList<Games> games) {
         this.bets = (bets != null) ? bets : new ArrayList<>();
         this.better = (better != null) ? better : new ArrayList<>();
@@ -26,10 +34,18 @@ public class BetManager {
         this.nextBetNumber = this.bets.size() + 1;
     }
 
+    /**
+     * A load betters function
+     */
     public void loadBetters(){
         loadBetters(BETTER_FILENAME);
     }
 
+    /**
+     * A load better function that loads all betters as well as checks to see if betters are correctly placed
+     * if not will send a system error and skip to the next better
+     * @param filename
+     */
     public void loadBetters(String filename){
         for (String[] f : readCsv(filename)) {
             if (f.length < 6) {
@@ -62,6 +78,11 @@ public class BetManager {
         }
     }
 
+    /**
+     * Function to read the CSV file
+     * @param filename
+     * @return
+     */
     private static ArrayList<String[]> readCsv(String filename){
         ArrayList<String[]> rows = new ArrayList<>();
         try{
@@ -83,18 +104,30 @@ public class BetManager {
         return rows;
     }
 
+    /**
+     * Function to add betters to CSV file
+     * @param better
+     */
     public void addBetter(Better better){
         if (better != null) {
             this.better.add(better);
         }
     }
 
+    /**
+     * Function to add games to CSV file if need be
+     * @param games
+     */
     public void addGames(Games games){
         if (games != null) {
             this.games.add(games);
         }
     }
 
+    /**
+     * Getters
+     * @return
+     */
     public ArrayList<Better> getBetters() {
         return better;
     }
@@ -107,6 +140,10 @@ public class BetManager {
         return bets;
     }
 
+    /**
+     * Function to read CSV file to find available games
+     * @return
+     */
     public ArrayList<Games> findAvailableGames(){
         ArrayList<Games> availableGames = new ArrayList<>();
         for (Games games : games) {
@@ -117,6 +154,12 @@ public class BetManager {
         return availableGames;
     }
 
+    /**
+     * Function to allow use to set up new bets for games
+     * @param better
+     * @param games
+     * @return
+     */
     public Bet setupNewBet(Better better, Games games){
         if (better != null && games != null) {
             throw new IllegalArgumentException("Better and game are required.");
@@ -130,6 +173,11 @@ public class BetManager {
         return bet;
     }
 
+    /**
+     * Function to check whether a bet is valid and can be paid for from better
+     * @param bet
+     * @return
+     */
     public boolean confirmBet(Bet bet) {
         if (bet == null || bet.getBetter() == null || bet.getGames() == null || bets.contains(bet)) {
             return false;
@@ -160,6 +208,12 @@ public class BetManager {
         return true;
     }
 
+    /**
+     * Function that determines whether to settle the bet or not depending on the games' outcome. Also handles
+     * what to do in the event of a tie game
+     * @param game
+     * @return
+     */
     public int settleBets(Games game) {
         if (game == null || game.getGameStatus() != GameStatus.COMPLETED) {
             throw new IllegalStateException("Game must be completed before settling bets.");

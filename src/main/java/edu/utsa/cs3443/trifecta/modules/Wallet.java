@@ -18,6 +18,11 @@ public class Wallet implements PaymentMethod {
         this.owner = owner;
     }
 
+    /**
+     * Function used to allow betters to deposit money into there wallets
+     * @param amount
+     * @return
+     */
     public boolean deposit(double amount) {
         if(amount <= 0) {
             return false;
@@ -26,6 +31,11 @@ public class Wallet implements PaymentMethod {
         return true;
     }
 
+    /**
+     * Function that allows betters to withdraw there money when need be
+     * @param amount
+     * @return
+     */
     public boolean withdraw(double amount) {
         if(amount <= 0 || !hasSufficientFunds(amount)) {
             return false;
@@ -34,6 +44,11 @@ public class Wallet implements PaymentMethod {
         return true;
     }
 
+    /**
+     * Getters and setters
+     * @param amount
+     * @return
+     */
     public boolean hasSufficientFunds(double amount) {
         return amount >= 0 && balance >= amount;
     }
@@ -54,6 +69,11 @@ public class Wallet implements PaymentMethod {
         return owner;
     }
 
+    /**
+     * Function used to process the payment from better
+     * @param amount
+     * @return
+     */
     @Override
     public boolean processPayment(double amount){
         return deductBetAmount(amount);
