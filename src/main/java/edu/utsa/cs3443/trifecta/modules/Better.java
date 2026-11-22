@@ -22,6 +22,11 @@ public class Better extends User {
         this.paymentMethod = (paymentMethod == null) ? this.wallet : paymentMethod;
     }
 
+    /**
+     * Function to allow betters to cancelBets depending on what the game status is
+     * @param bet
+     * @return
+     */
     public boolean cancelBet(Bet bet) {
         if (bet == null || !betHistory.contains(bet)) {
             return false;
@@ -37,21 +42,33 @@ public class Better extends User {
         return true;
     }
 
-    public ArrayList<Bet> getBetHistory() {
-        return betHistory;
-    }
-
+    /**
+     * Function to add bets to betters history to keep track of info and send it to better
+     * @param bet
+     */
     public void addBetToHistory(Bet bet) {
         if (bet != null && !betHistory.contains(bet)) {
             betHistory.add(bet);
         }
     }
 
+    /**
+     * Function to update payment history. Also, checks if history is null and throws exception
+     * @param paymentMethod
+     */
     public void updatePaymentHistory(PaymentMethod paymentMethod) {
         if (paymentMethod == null) {
             throw new IllegalArgumentException("PaymentRecord cannot be null");
         }
         this.paymentMethod = paymentMethod;
+    }
+
+    /**
+     * Getters
+     * @return
+     */
+    public ArrayList<Bet> getBetHistory() {
+        return betHistory;
     }
 
     public PaymentMethod getPaymentMethod() {
