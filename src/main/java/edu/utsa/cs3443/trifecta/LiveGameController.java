@@ -42,7 +42,7 @@ import java.io.IOException;
  * The bet locks in the odds showing at that moment. When the game ends,
  * every bet on it is settled and winnings go to the wallet.
  */
-public class LiveGameController {
+public class LiveGameController implements SceneSwitcher.OnLeave {
 
     /** Seconds between plays at 1x speed. */
     private static final double SECONDS_PER_PLAY = 1.5;
@@ -304,6 +304,7 @@ public class LiveGameController {
         Better user = UserStore.getCurrentUser();
         if (user == null || live == null) return;
         liveBalanceLabel.setText(String.format("Wallet: $%.2f", user.getWallet().getBalance()));
+        NavBar.refresh();   // keep the menu bar's balance in sync
 
         myBetsList.getItems().clear();
         for (Bet bet : BetManager.getInstance().findBets(user, live.getGame())) {
@@ -372,6 +373,17 @@ public class LiveGameController {
         } catch (IOException e) {
             playFeed.getItems().add(0, e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Called by SceneSwitcher when the user leaves this screen (menu bar or Back),
+     * so the game doesn't keep playing in the background.
+     */
+    @Override
+    public void onLeave() {
+        if (timeline != null) {
+            timeline.stop();
         }
     }
 

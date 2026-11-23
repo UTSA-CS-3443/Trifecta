@@ -7,22 +7,6 @@
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="edu.utsa.cs3443.trifecta.ProfileController">
-    <top>
-        <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-background-color: #1f2937;">
-            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
-            <Label text="TRIFECTA" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
-            <Region prefWidth="16"/>
-            <Button text="Dashboard" onAction="#goToDashboard"/>
-            <Button text="Markets" onAction="#goToMarkets"/>
-            <Button text="Results" onAction="#goToResults"/>
-            <Button text="Wallet" onAction="#goToWallet"/>
-            <Button text="Profile" onAction="#goToProfile"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="userLabel" style="-fx-text-fill: #d1d5db;"/>
-            <Label fx:id="balanceLabel" style="-fx-text-fill: #4ade80; -fx-font-weight: bold;"/>
-            <Button text="Log Out" onAction="#handleLogout"/>
-        </HBox>
-    </top>
 
     <center>
         <HBox spacing="30">
