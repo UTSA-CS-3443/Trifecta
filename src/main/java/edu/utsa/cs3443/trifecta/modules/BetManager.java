@@ -11,6 +11,18 @@ import java.util.List;
 public class BetManager {
 
     /**
+     * One shared BetManager for the whole app, so every screen sees the same bets.
+     */
+    private static BetManager instance;
+
+    public static BetManager getInstance() {
+        if (instance == null) {
+            instance = new BetManager(null, null, Games.getAllGames());
+        }
+        return instance;
+    }
+
+    /**
      * Attributes for the BetManager Class
      */
     private String BETTER_FILENAME = "";
@@ -141,6 +153,14 @@ public class BetManager {
     }
 
     /**
+     * Games that can still be bet on: not started yet, or being played live.
+     */
+    public static boolean isOpenForBetting(Games game) {
+        return game != null && (game.getGameStatus() == GameStatus.SCHEDULED
+                || game.getGameStatus() == GameStatus.IN_PROGRESS);
+    }
+
+    /**
      * Function to read CSV file to find available games
      * @return
      */
@@ -155,17 +175,32 @@ public class BetManager {
     }
 
     /**
+     * One better's bets on one game (used by the live game screen)
+     */
+    public ArrayList<Bet> findBets(Better better, Games game) {
+        ArrayList<Bet> found = new ArrayList<>();
+        for (Bet bet : bets) {
+            if (bet.getBetter() == better && bet.getGames() != null
+                    && bet.getGames().getGamesID().equals(game.getGamesID())) {
+                found.add(bet);
+            }
+        }
+        return found;
+    }
+
+    /**
      * Function to allow use to set up new bets for games
      * @param better
      * @param games
      * @return
      */
     public Bet setupNewBet(Better better, Games games){
-        if (better != null && games != null) {
+        // (fixed: this used to throw when both WERE given)
+        if (better == null || games == null) {
             throw new IllegalArgumentException("Better and game are required.");
         }
-        if (games.getGameStatus() != GameStatus.SCHEDULED) {
-            throw new IllegalStateException("Bets can only be placed on scheduled games.");
+        if (!isOpenForBetting(games)) {
+            throw new IllegalStateException("Betting is closed for this game.");
         }
         Bet bet = new Bet("BET-" + nextBetNumber++, "0", "1.0");
         bet.setBetter(better);
@@ -182,7 +217,7 @@ public class BetManager {
         if (bet == null || bet.getBetter() == null || bet.getGames() == null || bets.contains(bet)) {
             return false;
         }
-        if (bet.getGames().getGameStatus() != GameStatus.SCHEDULED) {
+        if (!isOpenForBetting(bet.getGames())) {
             return false;
         }
         if (bet.getSelection() == null || bet.getSelection().trim().isEmpty()) {
@@ -201,18 +236,42 @@ public class BetManager {
 
         PaymentRecord record = new PaymentRecord("PAY-" + nextPaymentNumber++, stake,
                 LocalDateTime.now(), true, method);
+        record.setDescription("Bet: " + MarketOption.describe(bet.getSelection()));
         bet.retrievePaymentRecord(record);
         bet.placeBet();
         bets.add(bet);
         better.addBetToHistory(bet);
+        better.getWallet().log("Bet: " + MarketOption.describe(bet.getSelection()), -stake, method, true);
         return true;
     }
 
     /**
+     * One-step helper used by the screens: sets up, fills in and confirms a bet.
+     * Throws IllegalStateException with a message the screen can show if it fails.
+     */
+    public Bet placeBet(Better better, Games game, MarketOption option, double stake) {
+        if (stake <= 0) {
+            throw new IllegalStateException("Enter a stake greater than $0.");
+        }
+        if (better.getPaymentMethod() instanceof Wallet
+                && !better.getWallet().hasSufficientFunds(stake)) {
+            throw new IllegalStateException("Not enough money in your wallet. Add funds on the Wallet screen.");
+        }
+        Bet bet = setupNewBet(better, game);
+        bet.updateBetsPlaced(String.format("%.2f", stake));
+        bet.updateBetOdds(String.valueOf(option.getOdds()));
+        bet.setSelection(option.getSelection());
+        if (!confirmBet(bet)) {
+            throw new IllegalStateException("The payment did not go through.");
+        }
+        return bet;
+    }
+
+    /**
      * Function that determines whether to settle the bet or not depending on the games' outcome. Also handles
-     * what to do in the event of a tie game
+     * what to do in the event of a tie game or a push (stake refunded)
      * @param game
-     * @return
+     * @return number of bets settled
      */
     public int settleBets(Games game) {
         if (game == null || game.getGameStatus() != GameStatus.COMPLETED) {
@@ -231,12 +290,17 @@ public class BetManager {
                 continue;
             }
             Wallet wallet = bet.getBetter().getWallet();
-            if (winner.equals("TIE")) {
+            String pick = MarketOption.describe(bet.getSelection());
+            BetStatus result = MarketOption.result(bet.getSelection(), game);
+
+            if (result == BetStatus.CANCELLED) {
                 bet.updateStatus(BetStatus.CANCELLED);
                 wallet.deposit(bet.calculateBetsPlaced());
-            } else if (winner.equalsIgnoreCase(bet.getSelection())) {
+                wallet.log("Refund (push): " + pick, bet.calculateBetsPlaced(), null, true);
+            } else if (result == BetStatus.WON) {
                 bet.updateStatus(BetStatus.WON);
                 wallet.deposit(bet.calculatePotentialWinnings());
+                wallet.log("Winnings: " + pick, bet.calculatePotentialWinnings(), null, true);
             } else {
                 bet.updateStatus(BetStatus.LOST);
             }

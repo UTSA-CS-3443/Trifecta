@@ -1,5 +1,8 @@
 package edu.utsa.cs3443.trifecta.modules;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+
 public class Wallet implements PaymentMethod {
 
     /**
@@ -8,6 +11,8 @@ public class Wallet implements PaymentMethod {
     private String walletID;
     private double balance;
     private Better owner;
+    private ArrayList<PaymentRecord> history = new ArrayList<>();   // newest first
+    private int nextRecordNumber = 1;
 
     /**
      * Constructor for Wallet Class
@@ -45,6 +50,18 @@ public class Wallet implements PaymentMethod {
     }
 
     /**
+     * Adds an entry to the transaction history shown on the Wallet screen.
+     * amount is positive for money in, negative for money out.
+     */
+    public PaymentRecord log(String description, double amount, PaymentMethod method, boolean successful) {
+        PaymentRecord record = new PaymentRecord(walletID + "-" + nextRecordNumber++, amount,
+                LocalDateTime.now(), successful, method);
+        record.setDescription(description);
+        history.add(0, record);
+        return record;
+    }
+
+    /**
      * Getters and setters
      * @param amount
      * @return
@@ -69,6 +86,10 @@ public class Wallet implements PaymentMethod {
         return owner;
     }
 
+    public ArrayList<PaymentRecord> getHistory() {
+        return history;
+    }
+
     /**
      * Function used to process the payment from better
      * @param amount
@@ -77,6 +98,11 @@ public class Wallet implements PaymentMethod {
     @Override
     public boolean processPayment(double amount){
         return deductBetAmount(amount);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Trifecta Wallet ($%.2f)", balance);
     }
 
 }

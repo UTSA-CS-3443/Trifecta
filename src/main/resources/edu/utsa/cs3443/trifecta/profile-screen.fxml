@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.utsa.cs3443.trifecta.ProfileController">
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-background-color: #1f2937;">
+            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+            <Label text="TRIFECTA" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
+            <Region prefWidth="16"/>
+            <Button text="Dashboard" onAction="#goToDashboard"/>
+            <Button text="Markets" onAction="#goToMarkets"/>
+            <Button text="Results" onAction="#goToResults"/>
+            <Button text="Wallet" onAction="#goToWallet"/>
+            <Button text="Profile" onAction="#goToProfile"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" style="-fx-text-fill: #d1d5db;"/>
+            <Label fx:id="balanceLabel" style="-fx-text-fill: #4ade80; -fx-font-weight: bold;"/>
+            <Button text="Log Out" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="30">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+            <VBox spacing="14" HBox.hgrow="ALWAYS">
+                <Label fx:id="userNameValue" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+                <GridPane hgap="14" vgap="8">
+                    <Label text="User ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="userIdValue" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Email:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="emailValue" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Date of birth:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="dobValue" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Bets paid with:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="paymentValue" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="Betting Stats" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <GridPane hgap="14" vgap="8">
+                    <Label text="Total bets:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="totalBetsValue" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Pending:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="pendingValue" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Won:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="wonValue" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Lost:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="lostValue" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Refunded (ties):" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="refundedValue" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Total wagered:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="wageredValue" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Net profit:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-text-fill: gray;"/>
+                    <Label fx:id="netProfitValue" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <VBox spacing="8" prefWidth="300">
+                <Label text="Change Email" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <TextField fx:id="newEmailField" promptText="New email"/>
+                <Button text="Update Email" onAction="#handleUpdateEmail"/>
+
+                <Separator/>
+                <Label text="Change Password" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <PasswordField fx:id="currentPasswordField" promptText="Current password"/>
+                <PasswordField fx:id="newPasswordField" promptText="New password"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="Confirm new password"/>
+                <Button text="Change Password" onAction="#handleChangePassword"/>
+
+                <Text fx:id="messageText" wrappingWidth="290"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

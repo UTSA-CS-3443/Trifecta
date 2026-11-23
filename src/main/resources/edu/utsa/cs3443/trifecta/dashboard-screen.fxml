@@ -36,4 +36,10 @@
             <TableColumn fx:id="resultColumn" text="Result (Away-Home)" prefWidth="200"/>
         </columns>
     </TableView>
+    <HBox spacing="8">
+        <Button text="Markets" onAction="#goToMarkets"/>
+        <Button text="Results" onAction="#goToResults"/>
+        <Button text="Wallet" onAction="#goToWallet"/>
+        <Button text="Profile" onAction="#goToProfile"/>
+    </HBox>
 </VBox>

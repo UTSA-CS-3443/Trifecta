@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.utsa.cs3443.trifecta.ResultsController">
+    <top>
+        <HBox spacing="8" alignment="CENTER_LEFT" style="-fx-background-color: #1f2937;">
+            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+            <Label text="TRIFECTA" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
+            <Region prefWidth="16"/>
+            <Button text="Dashboard" onAction="#goToDashboard"/>
+            <Button text="Markets" onAction="#goToMarkets"/>
+            <Button text="Results" onAction="#goToResults"/>
+            <Button text="Wallet" onAction="#goToWallet"/>
+            <Button text="Profile" onAction="#goToProfile"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" style="-fx-text-fill: #d1d5db;"/>
+            <Label fx:id="balanceLabel" style="-fx-text-fill: #4ade80; -fx-font-weight: bold;"/>
+            <Button text="Log Out" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+
+            <Label text="Games Played" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            <HBox spacing="12" prefHeight="210">
+                <TableView fx:id="gamesTable" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="matchupCol" text="Matchup" prefWidth="130"/>
+                        <TableColumn fx:id="finalCol" text="Final (Away-Home)" prefWidth="120"/>
+                        <TableColumn fx:id="winnerCol" text="Winner" prefWidth="70"/>
+                        <TableColumn fx:id="pointsCol" text="Total Pts" prefWidth="70"/>
+                    </columns>
+                    <placeholder><Label text="No games played yet. Watch one or skip to the final on Markets."/></placeholder>
+                </TableView>
+                <VBox spacing="6" prefWidth="420">
+                    <Label fx:id="marketResultsTitle" text="Market results" style="-fx-font-weight: bold;"/>
+                    <ListView fx:id="marketResultsList" VBox.vgrow="ALWAYS" style="-fx-font-family: monospace;"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="My Bets" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="summaryLabel" style="-fx-font-weight: bold;"/>
+            </HBox>
+            <TableView fx:id="betsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="betPlacedCol" text="Placed" prefWidth="105"/>
+                    <TableColumn fx:id="betGameCol" text="Game" prefWidth="100"/>
+                    <TableColumn fx:id="betPickCol" text="Pick" prefWidth="150"/>
+                    <TableColumn fx:id="betOddsCol" text="Odds" prefWidth="55"/>
+                    <TableColumn fx:id="betStakeCol" text="Stake" prefWidth="75"/>
+                    <TableColumn fx:id="betStatusCol" text="Status" prefWidth="85"/>
+                    <TableColumn fx:id="betPayoutCol" text="Payout" prefWidth="140"/>
+                </columns>
+                <placeholder><Label text="No bets yet. Place one on Markets or during a live game."/></placeholder>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
