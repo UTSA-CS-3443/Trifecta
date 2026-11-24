@@ -2,8 +2,6 @@ package edu.utsa.cs3443.trifecta.modules;
 
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BetTest {

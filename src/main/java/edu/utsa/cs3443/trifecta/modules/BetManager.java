@@ -161,7 +161,7 @@ public class BetManager {
      * @return
      */
     public Bet setupNewBet(Better better, Games games){
-        if (better != null && games != null) {
+        if (better == null || games == null) {
             throw new IllegalArgumentException("Better and game are required.");
         }
         if (games.getGameStatus() != GameStatus.SCHEDULED) {
@@ -170,6 +170,7 @@ public class BetManager {
         Bet bet = new Bet("BET-" + nextBetNumber++, "0", "1.0");
         bet.setBetter(better);
         bet.setGames(games);
+        bets.add(bet);
         return bet;
     }
 

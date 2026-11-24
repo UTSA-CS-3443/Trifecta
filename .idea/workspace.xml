@@ -5,7 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9192c2ac-340e-4872-8060-12e0e3edf45a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/BetTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/BetManagerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/BetTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/BetTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,6 +114,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.TrifectaApplication.executor": "Run",
+    "JUnit.BetManagerTest.executor": "Run",
     "JUnit.BetTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -122,6 +125,7 @@
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
