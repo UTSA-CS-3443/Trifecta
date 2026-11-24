@@ -1,8 +1,6 @@
 package edu.utsa.cs3443.trifecta;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -10,10 +8,9 @@ import java.io.IOException;
 public class TrifectaApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(TrifectaApplication.class.getResource("login-screen.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 400, 350);
-        stage.setTitle("Login");
-        stage.setScene(scene);
+        // Goes through SceneSwitcher so the window is set up the same way as every other screen
+        // (F11 = full screen, and full screen stays on when changing screens).
+        SceneSwitcher.switchTo(stage, "login-screen.fxml", "Login", 400, 350);
         stage.show();
     }
 

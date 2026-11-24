@@ -55,4 +55,12 @@ public class CreditCard implements PaymentMethod {
         this.expirationDate = expirationDate;
     }
 
+    /**
+     * toString - what shows in the card lists
+     */
+    @Override
+    public String toString() {
+        return "Card ending in " + lastFourOfCardNumber + " (exp " + expirationDate + ")";
+    }
+
 }
