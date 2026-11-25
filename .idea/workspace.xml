@@ -5,10 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9192c2ac-340e-4872-8060-12e0e3edf45a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/CreditCardTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/GamesTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/LiveGameTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/PaymentRecordTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/PlayTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/UserStoreTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/WalletTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -123,6 +122,10 @@
     "JUnit.GamesTest.executor": "Run",
     "JUnit.LiveGameTest.executor": "Run",
     "JUnit.PaymentRecordTest.executor": "Run",
+    "JUnit.PlayTest.executor": "Run",
+    "JUnit.UserStoreTest.executor": "Run",
+    "JUnit.UserTest.executor": "Run",
+    "JUnit.WalletTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
