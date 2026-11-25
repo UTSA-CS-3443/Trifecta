@@ -1,6 +1,7 @@
 package edu.utsa.cs3443.trifecta.modules;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class PaymentRecord {
     /**
@@ -11,6 +12,7 @@ public class PaymentRecord {
     private LocalDateTime paymentDate;
     private boolean paymentSuccessful;
     private PaymentMethod transaction;
+    private String description = "";   // e.g. "Deposit", "Bet: PHI to win"
 
     /**
      * Constructor for PaymentRecord Class
@@ -46,6 +48,10 @@ public class PaymentRecord {
         return transaction;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
     public void setPaymentID(String paymentID) {
         this.paymentID = paymentID;
     }
@@ -64,6 +70,23 @@ public class PaymentRecord {
 
     public void setTransaction(PaymentMethod transaction) {
         this.transaction = transaction;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    /**
+     * toString (what shows in the Wallet history list)
+     */
+    @Override
+    public String toString() {
+        String when = paymentDate.format(DateTimeFormatter.ofPattern("MM/dd h:mm a"));
+        String sign = paymentAmount >= 0 ? "+" : "-";
+        String via = (transaction instanceof CreditCard) ? "  (" + transaction + ")" : "";
+        String failed = paymentSuccessful ? "" : "  DECLINED";
+        return String.format("%s   %-34s %s$%.2f%s%s", when, description, sign,
+                Math.abs(paymentAmount), via, failed);
     }
 
 }

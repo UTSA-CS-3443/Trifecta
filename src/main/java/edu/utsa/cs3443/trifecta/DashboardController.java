@@ -22,8 +22,9 @@ import java.util.Random;
  * Controller for dashboard-screen.fxml.
  * Lists the games (without dates, weeks or final scores, so they can't be looked up)
  * and opens a live game.
+ * Extends NavController so its menu buttons (Markets, Results, Wallet, Profile) work.
  */
-public class DashboardController {
+public class DashboardController extends NavController {
 
     @FXML private Label welcomeLabel;
     @FXML private Label countLabel;

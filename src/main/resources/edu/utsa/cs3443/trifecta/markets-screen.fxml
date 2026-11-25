@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.utsa.cs3443.trifecta.MarketsController">
+
+    <left>
+        <VBox spacing="8" prefWidth="300">
+            <padding><Insets top="14" right="10" bottom="14" left="14"/></padding>
+            <Label text="Games" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            <TextField fx:id="searchField" promptText="Search team, e.g. PHI"/>
+            <CheckBox fx:id="openOnlyCheck" text="Only games open for betting" selected="true"/>
+            <ListView fx:id="gamesList" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="countLabel" style="-fx-text-fill: gray;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="14" right="14" bottom="14" left="10"/></padding>
+            <Label fx:id="gameTitleLabel" text="Select a game" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+            <Label fx:id="gameInfoLabel" wrapText="true" style="-fx-text-fill: gray;"/>
+
+            <Label text="Markets" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+            <ListView fx:id="marketsList" VBox.vgrow="ALWAYS" style="-fx-font-family: monospace;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Stake ($):"/>
+                <TextField fx:id="stakeField" promptText="e.g. 10" prefWidth="100"/>
+                <Button fx:id="placeBetButton" text="Place Bet" defaultButton="true" onAction="#handlePlaceBet"/>
+                <Label fx:id="payWithLabel" style="-fx-text-fill: gray;"/>
+            </HBox>
+            <Label fx:id="payoutLabel"/>
+            <Text fx:id="messageText" wrappingWidth="540"/>
+
+            <Separator/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="watchButton" text="Watch Live (bet as it plays)" onAction="#handleWatchLive"/>
+                <Button fx:id="simButton" text="Skip to Final" onAction="#handleSimToFinal"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

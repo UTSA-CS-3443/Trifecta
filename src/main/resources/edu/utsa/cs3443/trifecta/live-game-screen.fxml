@@ -13,6 +13,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
 <VBox spacing="10.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="edu.utsa.cs3443.trifecta.LiveGameController">
     <padding>
@@ -91,6 +93,19 @@
                         tickUnit="25"/>
         </yAxis>
     </LineChart>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Live Betting" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="liveBalanceLabel" style="-fx-font-weight: bold;"/>
+    </HBox>
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <RadioButton fx:id="awayPickRadio" text="Away to win"/>
+        <RadioButton fx:id="homePickRadio" text="Home to win"/>
+        <TextField fx:id="liveStakeField" promptText="Stake" prefWidth="80"/>
+        <Button fx:id="liveBetButton" text="Place Bet" onAction="#handleLiveBet"/>
+    </HBox>
+    <Label fx:id="liveBetMessage" wrapText="true"/>
+    <ListView fx:id="myBetsList" prefHeight="70"/>
 
     <!-- Play-by-play feed, newest on top -->
     <Label text="Play-by-Play">

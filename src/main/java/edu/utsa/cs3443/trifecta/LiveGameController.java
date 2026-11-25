@@ -1,8 +1,14 @@
 package edu.utsa.cs3443.trifecta;
 
+import edu.utsa.cs3443.trifecta.modules.Bet;
+import edu.utsa.cs3443.trifecta.modules.BetManager;
+import edu.utsa.cs3443.trifecta.modules.BetStatus;
+import edu.utsa.cs3443.trifecta.modules.Better;
 import edu.utsa.cs3443.trifecta.modules.Games;
 import edu.utsa.cs3443.trifecta.modules.LiveGame;
+import edu.utsa.cs3443.trifecta.modules.MarketOption;
 import edu.utsa.cs3443.trifecta.modules.Play;
+import edu.utsa.cs3443.trifecta.modules.UserStore;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -15,6 +21,9 @@ import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.util.Duration;
 
@@ -28,8 +37,12 @@ import java.io.IOException;
  * Open it with: LiveGameController c = SceneSwitcher.switchTo(...); c.startGame(liveGame);
  *
  * Nothing on this screen shows the date, season or week, so users can't look the game up.
+ *
+ * Live betting: the user picks a team, enters a stake and presses "Place Bet".
+ * The bet locks in the odds showing at that moment. When the game ends,
+ * every bet on it is settled and winnings go to the wallet.
  */
-public class LiveGameController {
+public class LiveGameController implements SceneSwitcher.OnLeave {
 
     /** Seconds between plays at 1x speed. */
     private static final double SECONDS_PER_PLAY = 1.5;
@@ -53,11 +66,21 @@ public class LiveGameController {
     @FXML private NumberAxis probAxis;
     @FXML private ListView<String> playFeed;
 
+    // ---- live betting panel ----
+    @FXML private Label liveBalanceLabel;
+    @FXML private RadioButton awayPickRadio;
+    @FXML private RadioButton homePickRadio;
+    @FXML private TextField liveStakeField;
+    @FXML private Button liveBetButton;
+    @FXML private Label liveBetMessage;
+    @FXML private ListView<String> myBetsList;
+
     private LiveGame live;
     private Timeline timeline;
     private final XYChart.Series<Number, Number> homeSeries = new XYChart.Series<>();
     private int chartPoints = 0;
     private int speedIndex = 0;
+    private boolean betsSettled = false;
 
     /**
      * Called by the dashboard right after this screen loads.
@@ -79,6 +102,11 @@ public class LiveGameController {
         if (homeSeries.getNode() != null) {
             homeSeries.getNode().setStyle("-fx-stroke: #d6455a; -fx-stroke-width: 2px;");
         }
+
+        ToggleGroup pickGroup = new ToggleGroup();
+        awayPickRadio.setToggleGroup(pickGroup);
+        homePickRadio.setToggleGroup(pickGroup);
+        refreshBets();
 
         playFeed.getItems().add("Joined at drive " + live.getStartDrive()
                 + " of " + live.getTotalDrives() + ".");
@@ -149,6 +177,15 @@ public class LiveGameController {
         awayBarColumn.setPercentWidth(away * 100.0);
         homeBarColumn.setPercentWidth(home * 100.0);
 
+        // live betting choices show the current odds
+        awayPickRadio.setText(game.getAwayTeam() + " to win  @ " + String.format("%.2f", live.getAwayOdds()));
+        homePickRadio.setText(game.getHomeTeam() + " to win  @ " + String.format("%.2f", live.getHomeOdds()));
+        boolean closed = live.isFinished();
+        awayPickRadio.setDisable(closed);
+        homePickRadio.setDisable(closed);
+        liveStakeField.setDisable(closed);
+        liveBetButton.setDisable(closed);
+
         if (live.isFinished()) {
             awayProbLabel.setText(game.getAwayTeam() + " " + formatPercent(away));
             homeProbLabel.setText(game.getHomeTeam() + " " + formatPercent(home));
@@ -173,6 +210,116 @@ public class LiveGameController {
         pauseButton.setDisable(true);
         speedButton.setDisable(true);
         refresh();
+        settleBets();
+    }
+
+    // ---------------------------------------------------------------
+    // Live betting
+    // ---------------------------------------------------------------
+
+    /**
+     * Runs when "Place Bet" is pressed on the live screen.
+     * The bet gets the odds showing right now.
+     */
+    @FXML
+    protected void handleLiveBet(ActionEvent event) {
+        Better user = UserStore.getCurrentUser();
+        if (user == null) {
+            showBetMessage("You are not logged in.", true);
+            return;
+        }
+        if (live == null || live.isFinished()) {
+            showBetMessage("Betting is closed - the game is over.", true);
+            return;
+        }
+        Games game = live.getGame();
+        String team;
+        double odds;
+        if (awayPickRadio.isSelected()) {
+            team = game.getAwayTeam();
+            odds = live.getAwayOdds();
+        } else if (homePickRadio.isSelected()) {
+            team = game.getHomeTeam();
+            odds = live.getHomeOdds();
+        } else {
+            showBetMessage("Pick a team first.", true);
+            return;
+        }
+
+        double stake;
+        try {
+            stake = Double.parseDouble(liveStakeField.getText().trim().replace("$", ""));
+        } catch (NumberFormatException e) {
+            showBetMessage("Enter a stake, e.g. 10", true);
+            return;
+        }
+
+        try {
+            Bet bet = BetManager.getInstance().placeBet(user, game, MarketOption.moneyline(team, odds), stake);
+            UserStore.saveAll();
+            liveStakeField.clear();
+            showBetMessage(String.format("Locked in: $%.2f on %s @ %.2f (returns $%.2f)",
+                    bet.calculateBetsPlaced(), team, odds, bet.calculatePotentialWinnings()), false);
+            refreshBets();
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            showBetMessage(e.getMessage(), true);
+        }
+    }
+
+    /**
+     * Settles every bet on this game once it's over (only runs once).
+     */
+    private void settleBets() {
+        if (betsSettled || live == null || !live.isFinished()) {
+            return;
+        }
+        betsSettled = true;
+        try {
+            BetManager.getInstance().settleBets(live.getGame());
+            UserStore.saveAll();
+        } catch (IllegalStateException e) {
+            showBetMessage("Could not settle bets: " + e.getMessage(), true);
+            return;
+        }
+        refreshBets();
+
+        Better user = UserStore.getCurrentUser();
+        if (user == null) return;
+        double returned = 0;
+        int count = 0;
+        for (Bet bet : BetManager.getInstance().findBets(user, live.getGame())) {
+            count++;
+            if (bet.getBetStatus() == BetStatus.WON) returned += bet.calculatePotentialWinnings();
+            if (bet.getBetStatus() == BetStatus.CANCELLED) returned += bet.calculateBetsPlaced();
+        }
+        if (count > 0) {
+            showBetMessage(String.format("Game over! Your bets returned $%.2f.", returned), returned == 0);
+        }
+    }
+
+    /**
+     * Shows the wallet balance and this user's bets on this game
+     */
+    private void refreshBets() {
+        Better user = UserStore.getCurrentUser();
+        if (user == null || live == null) return;
+        liveBalanceLabel.setText(String.format("Wallet: $%.2f", user.getWallet().getBalance()));
+        NavBar.refresh();   // keep the menu bar's balance in sync
+
+        myBetsList.getItems().clear();
+        for (Bet bet : BetManager.getInstance().findBets(user, live.getGame())) {
+            myBetsList.getItems().add(String.format("%s  $%.2f @ %s  -  %s",
+                    MarketOption.describe(bet.getSelection()), bet.calculateBetsPlaced(),
+                    bet.getBetOdds(), bet.getBetStatus() == BetStatus.CANCELLED ? "REFUNDED" : bet.getBetStatus()));
+        }
+        if (myBetsList.getItems().isEmpty()) {
+            myBetsList.getItems().add("No bets on this game yet.");
+        }
+    }
+
+    private void showBetMessage(String message, boolean isError) {
+        liveBetMessage.setStyle(isError ? "-fx-text-fill: firebrick;" : "-fx-text-fill: green;");
+        liveBetMessage.setText(message);
     }
 
     // ---------------------------------------------------------------
@@ -226,6 +373,17 @@ public class LiveGameController {
         } catch (IOException e) {
             playFeed.getItems().add(0, e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Called by SceneSwitcher when the user leaves this screen (menu bar or Back),
+     * so the game doesn't keep playing in the background.
+     */
+    @Override
+    public void onLeave() {
+        if (timeline != null) {
+            timeline.stop();
         }
     }
 
