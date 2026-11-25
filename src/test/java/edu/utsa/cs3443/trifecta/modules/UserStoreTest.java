@@ -93,8 +93,7 @@ public class UserStoreTest {
     @Test
     void registerWritesUserToFile() throws Exception {
         User u = UserStore.register("bobby", "a@utsa.edu", "pass", "12/25/2004");
-        assertEquals(u.getUserID() + ",bobby,a@utsa.edu,pass,12/25/2004",
-                Files.readAllLines(FILE).get(0));
+        assertEquals(u.getUserID() + ",bobby,a@utsa.edu,pass,12/25/2004,0.00", Files.readAllLines(FILE).get(0));
     }
 
     @Test
