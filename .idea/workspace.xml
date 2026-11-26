@@ -4,28 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9192c2ac-340e-4872-8060-12e0e3edf45a" name="Changes" comment="Updated UI to let users do the folling&#10;-Place bets&#10;-Add funds&#10;-view bets&#10;&#10;UI is basic, if someone can jump in to make some UI changes to make this look better please do">
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/DashboardController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/MarketsController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/NavBar.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/NavController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/ProfileController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/ResultsController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/TrifectaApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/WalletController.java" afterDir="false" />
+    <list default="true" id="9192c2ac-340e-4872-8060-12e0e3edf45a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/PlayTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/UserStoreTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/edu/utsa/cs3443/trifecta/modules/WalletTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/LiveGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/LiveGameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/SceneSwitcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/edu/utsa/cs3443/trifecta/SceneSwitcher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/markets-screen.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/markets-screen.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/profile-screen.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/profile-screen.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/results-screen.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/results-screen.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/wallet-screen.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/edu/utsa/cs3443/trifecta/wallet-screen.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/users.csv" beforeDir="false" afterPath="$PROJECT_DIR$/users.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -51,23 +46,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000310317377321" />
-      <entry key="MS500" value="1.2009724500535168" />
-      <entry key="S2" value="3.800999861629258" />
-      <entry key="S5" value="9.216492454452514" />
-      <entry key="S10" value="15.480302196718306" />
-      <entry key="S30" value="32.496924550477345" />
-      <entry key="S60" value="46.4366937087103" />
-      <entry key="M2" value="57.79907665219231" />
-      <entry key="M5" value="66.81002892008095" />
-      <entry key="M10" value="70.27390592057426" />
-      <entry key="M15" value="71.48576389864299" />
-      <entry key="M30" value="72.72752668884225" />
-      <entry key="H1" value="73.35987329917491" />
-      <entry key="H2" value="73.67895765689885" />
-      <entry key="H4" value="73.83923326520275" />
-      <entry key="D1" value="73.97317136878416" />
-      <entry key="W1" value="73.9961665005422" />
+      <entry key="MS100" value="1.038787313999275" />
+      <entry key="MS500" value="1.9175687160769432" />
+      <entry key="S2" value="4.97596867744856" />
+      <entry key="S5" value="9.433232554656252" />
+      <entry key="S10" value="13.84662009890475" />
+      <entry key="S30" value="19.551533560774104" />
+      <entry key="S60" value="21.600134112282863" />
+      <entry key="M2" value="22.752053073542786" />
+      <entry key="M5" value="23.48872485456648" />
+      <entry key="M10" value="23.742296479154756" />
+      <entry key="M15" value="23.827734778921297" />
+      <entry key="M30" value="23.913635001226087" />
+      <entry key="H1" value="23.956759224452274" />
+      <entry key="H2" value="23.97836502073393" />
+      <entry key="H4" value="23.98917885968339" />
+      <entry key="D1" value="23.99819596933577" />
+      <entry key="W1" value="23.999742268907447" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -89,23 +84,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9526677641142564" />
-      <entry key="MS500" value="1.1850847762207015" />
-      <entry key="S2" value="3.7597220607173147" />
-      <entry key="S5" value="9.181292209548996" />
-      <entry key="S10" value="15.454669088729906" />
-      <entry key="S30" value="32.479864327467276" />
-      <entry key="S60" value="46.42445922237768" />
-      <entry key="M2" value="57.79145396759881" />
-      <entry key="M5" value="66.80650533837823" />
-      <entry key="M10" value="70.2720533154326" />
-      <entry key="M15" value="71.48450768119672" />
-      <entry key="M30" value="72.72688775459194" />
-      <entry key="H1" value="73.35955107745006" />
-      <entry key="H2" value="73.67879585127056" />
-      <entry key="H4" value="73.83915218792706" />
-      <entry key="D1" value="73.9731578316085" />
-      <entry key="W1" value="73.99616456606411" />
+      <entry key="MS100" value="0.9898453034322948" />
+      <entry key="MS500" value="1.9003533611567294" />
+      <entry key="S2" value="4.965201991312252" />
+      <entry key="S5" value="9.424677928255617" />
+      <entry key="S10" value="13.83964891175826" />
+      <entry key="S30" value="19.54782980557919" />
+      <entry key="S60" value="21.59801256052842" />
+      <entry key="M2" value="22.750914416896624" />
+      <entry key="M5" value="23.4882491823421" />
+      <entry key="M10" value="23.7420551400032" />
+      <entry key="M15" value="23.82757309740677" />
+      <entry key="M30" value="23.913553763491425" />
+      <entry key="H1" value="23.956718505849448" />
+      <entry key="H2" value="23.978344636437008" />
+      <entry key="H4" value="23.989168661278313" />
+      <entry key="D1" value="23.99819426873198" />
+      <entry key="W1" value="23.999742025942744" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -113,9 +108,6 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3MLIqh3VxKWwwi6qOYKZ79G6Fmv" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="2" id="Add" />
-  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -123,6 +115,17 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.TrifectaApplication.executor": "Run",
+    "JUnit.BetManagerTest.executor": "Run",
+    "JUnit.BetTest.executor": "Run",
+    "JUnit.BetterTest.executor": "Run",
+    "JUnit.CreditCardTest.executor": "Run",
+    "JUnit.GamesTest.executor": "Run",
+    "JUnit.LiveGameTest.executor": "Run",
+    "JUnit.PaymentRecordTest.executor": "Run",
+    "JUnit.PlayTest.executor": "Run",
+    "JUnit.UserStoreTest.executor": "Run",
+    "JUnit.UserTest.executor": "Run",
+    "JUnit.WalletTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -132,8 +135,8 @@
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
     "project.structure.side.proportion": "0.0",
     "settings.editor.selected.configurable": "preferences.lookFeel"
@@ -141,9 +144,9 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\src\main\resources\edu\utsa\cs3443\trifecta" />
-      <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\src\main\java\edu\utsa\cs3443\trifecta" />
       <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\src\main\java\edu\utsa\cs3443\trifecta\modules" />
+      <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\src\main\java\edu\utsa\cs3443\trifecta" />
+      <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\src\main\resources\edu\utsa\cs3443\trifecta" />
       <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\data" />
       <recent name="C:\Users\raora\Downloads\CS3443-004-Fall-2026-Trifecta\Trifecta\src\main\resources" />
     </key>
@@ -169,9 +172,19 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="-added play by play and game log file integration&#10;-pseudo odds chart while game simulation is running" />
-    <MESSAGE value="Updated UI to let users do the folling&#10;-Place bets&#10;-Add funds&#10;-view bets&#10;&#10;UI is basic, if someone can jump in to make some UI changes to make this look better please do" />
-    <option name="LAST_COMMIT_MESSAGE" value="Updated UI to let users do the folling&#10;-Place bets&#10;-Add funds&#10;-view bets&#10;&#10;UI is basic, if someone can jump in to make some UI changes to make this look better please do" />
+    <option name="LAST_COMMIT_MESSAGE" value="-added play by play and game log file integration&#10;-pseudo odds chart while game simulation is running" />
   </component>
 </project>

@@ -38,6 +38,9 @@ public class Bet {
         if (status == null) {
             throw new IllegalArgumentException("Bet status cannot be null.");
         }
+        if (this.betStatus != BetStatus.PENDING) {
+            throw new IllegalStateException("Bet already settled");
+        }
         this.betStatus = status;
     }
 

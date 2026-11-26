@@ -205,6 +205,7 @@ public class BetManager {
         Bet bet = new Bet("BET-" + nextBetNumber++, "0", "1.0");
         bet.setBetter(better);
         bet.setGames(games);
+        bets.add(bet);
         return bet;
     }
 
