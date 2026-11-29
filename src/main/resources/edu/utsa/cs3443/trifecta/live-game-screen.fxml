@@ -15,7 +15,10 @@
 
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
-<VBox spacing="10.0" xmlns:fx="http://javafx.com/fxml"
+<VBox spacing="10.0"
+      style="-fx-background-color: #151922;"
+      xmlns:fx="http://javafx.com/fxml"
+      stylesheets="@../../../../dashboard.css"
       fx:controller="edu.utsa.cs3443.trifecta.LiveGameController">
     <padding>
         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
@@ -23,12 +26,16 @@
 
     <!-- Top bar -->
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Button text="← Dashboard" onAction="#handleBack"/>
+        <Button text="← Dashboard" onAction="#handleBack"
+                style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Label fx:id="statusLabel" text="LIVE" style="-fx-text-fill: #c62828; -fx-font-weight: bold;"/>
-        <Button fx:id="pauseButton" text="Pause" onAction="#handlePause"/>
-        <Button fx:id="speedButton" text="Speed: 1x" onAction="#handleSpeed"/>
-        <Button text="Sim to End" onAction="#handleSimToEnd"/>
+        <Label fx:id="statusLabel" text="LIVE"
+               style="-fx-text-fill: #FF6B6B; -fx-font-weight: bold;"/>        <Button fx:id="pauseButton" text="Pause" onAction="#handlePause"
+                style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>
+        <Button fx:id="speedButton" text="Speed: 1x" onAction="#handleSpeed"
+                style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>
+        <Button text="Sim to End" onAction="#handleSimToEnd"
+                style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>
     </HBox>
 
     <!-- Scoreboard: AWAY score | clock | score HOME -->
@@ -62,7 +69,7 @@
     </HBox>
 
     <!-- Win probability bar -->
-    <Label text="Win Probability">
+    <Label text="Win Probability" style="-fx-text-fill: white;">
         <font><Font name="System Bold" size="14.0"/></font>
     </Label>
     <GridPane prefHeight="22" minHeight="22">
@@ -76,14 +83,17 @@
                 style="-fx-background-color: #d6455a;"/>
     </GridPane>
     <HBox>
-        <Label fx:id="awayProbLabel" text="AWAY 50.0%  ·  Odds 1.90"/>
+        <Label fx:id="awayProbLabel" text="AWAY 50.0%  ·  Odds 1.90"
+               style="-fx-text-fill: white;"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Label fx:id="homeProbLabel" text="HOME 50.0%  ·  Odds 1.90"/>
+        <Label fx:id="homeProbLabel" text="HOME 50.0%  ·  Odds 1.90"
+               style="-fx-text-fill: white;"/>
     </HBox>
 
     <!-- Home win % over the game, like ESPN's chart -->
     <LineChart fx:id="winProbChart" createSymbols="false" legendVisible="false"
-               animated="false" prefHeight="200" minHeight="160">
+               animated="false" prefHeight="200" minHeight="160"
+               style="-fx-background-color: #252B36;">
         <xAxis>
             <NumberAxis fx:id="playAxis" tickLabelsVisible="false" tickMarkVisible="false"
                         minorTickVisible="false" forceZeroInRange="true"/>
@@ -94,22 +104,31 @@
         </yAxis>
     </LineChart>
     <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Live Betting" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+        <Label text="Live Betting"
+               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: white;"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Label fx:id="liveBalanceLabel" style="-fx-font-weight: bold;"/>
+        <Label fx:id="liveBalanceLabel"
+               style="-fx-font-weight: bold; -fx-text-fill: #22C55E;"/>
     </HBox>
     <HBox spacing="16" alignment="CENTER_LEFT">
-        <RadioButton fx:id="awayPickRadio" text="Away to win"/>
-        <RadioButton fx:id="homePickRadio" text="Home to win"/>
-        <TextField fx:id="liveStakeField" promptText="Stake" prefWidth="80"/>
-        <Button fx:id="liveBetButton" text="Place Bet" onAction="#handleLiveBet"/>
+        <RadioButton fx:id="awayPickRadio" text="Away to win"
+                     style="-fx-text-fill: white;"/>
+        <RadioButton fx:id="homePickRadio" text="Home to win"
+                     style="-fx-text-fill: white;"/>
+        <TextField fx:id="liveStakeField" promptText="Stake" prefWidth="80"
+                   style="-fx-background-color: #252B36; -fx-text-fill: white; -fx-prompt-text-fill: #AAB2C0; -fx-background-radius: 6;"/>
+        <Button fx:id="liveBetButton" text="Place Bet"
+                onAction="#handleLiveBet"
+                style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-background-radius: 6;"/>
     </HBox>
-    <Label fx:id="liveBetMessage" wrapText="true"/>
-    <ListView fx:id="myBetsList" prefHeight="70"/>
-
+    <Label fx:id="liveBetMessage" wrapText="true"
+           style="-fx-text-fill: #FF6B6B;"/>
+    <ListView fx:id="myBetsList" prefHeight="70"
+              style="-fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-text-background-color: white;"/>
     <!-- Play-by-play feed, newest on top -->
-    <Label text="Play-by-Play">
+    <Label text="Play-by-Play" style="-fx-text-fill: white;">
         <font><Font name="System Bold" size="14.0"/></font>
     </Label>
-    <ListView fx:id="playFeed" VBox.vgrow="ALWAYS" prefHeight="150"/>
+    <ListView fx:id="playFeed" VBox.vgrow="ALWAYS" prefHeight="150"
+              style="-fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-text-background-color: white;"/>
 </VBox>

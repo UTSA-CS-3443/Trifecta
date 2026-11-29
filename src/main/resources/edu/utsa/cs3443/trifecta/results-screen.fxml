@@ -6,35 +6,46 @@
 <?import javafx.scene.text.*?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
+            style="-fx-background-color: #151922;"
+            stylesheets="@../../../../dashboard.css"
             fx:controller="edu.utsa.cs3443.trifecta.ResultsController">
-
     <center>
         <VBox spacing="10">
             <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
 
-            <Label text="Games Played" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            <Label text="Games Played"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
             <HBox spacing="12" prefHeight="210">
-                <TableView fx:id="gamesTable" HBox.hgrow="ALWAYS">
+                <TableView fx:id="gamesTable" HBox.hgrow="ALWAYS"
+                           style="-fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-table-cell-border-color: #343A46; -fx-text-background-color: white;">
                     <columns>
                         <TableColumn fx:id="matchupCol" text="Matchup" prefWidth="130"/>
                         <TableColumn fx:id="finalCol" text="Final (Away-Home)" prefWidth="120"/>
                         <TableColumn fx:id="winnerCol" text="Winner" prefWidth="70"/>
                         <TableColumn fx:id="pointsCol" text="Total Pts" prefWidth="70"/>
                     </columns>
-                    <placeholder><Label text="No games played yet. Watch one or skip to the final on Markets."/></placeholder>
+                    <placeholder>
+                        <Label text="No games played yet. Watch one or skip to the final on Markets."
+                               style="-fx-text-fill: #AAB2C0;"/>
+                    </placeholder>
                 </TableView>
                 <VBox spacing="6" prefWidth="420">
-                    <Label fx:id="marketResultsTitle" text="Market results" style="-fx-font-weight: bold;"/>
-                    <ListView fx:id="marketResultsList" VBox.vgrow="ALWAYS" style="-fx-font-family: monospace;"/>
+                    <Label fx:id="marketResultsTitle" text="Market results"
+                           style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <ListView fx:id="marketResultsList" VBox.vgrow="ALWAYS"
+                              style="-fx-font-family: monospace; -fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-text-background-color: white;"/>
                 </VBox>
             </HBox>
 
             <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="My Bets" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <Label text="My Bets"
+                       style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: white;"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="summaryLabel" style="-fx-font-weight: bold;"/>
+                <Label fx:id="summaryLabel"
+                       style="-fx-font-weight: bold; -fx-text-fill: #22C55E;"/>
             </HBox>
-            <TableView fx:id="betsTable" VBox.vgrow="ALWAYS">
+            <TableView fx:id="betsTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-table-cell-border-color: #343A46; -fx-text-background-color: white;">
                 <columns>
                     <TableColumn fx:id="betPlacedCol" text="Placed" prefWidth="105"/>
                     <TableColumn fx:id="betGameCol" text="Game" prefWidth="100"/>
@@ -44,8 +55,10 @@
                     <TableColumn fx:id="betStatusCol" text="Status" prefWidth="85"/>
                     <TableColumn fx:id="betPayoutCol" text="Payout" prefWidth="140"/>
                 </columns>
-                <placeholder><Label text="No bets yet. Place one on Markets or during a live game."/></placeholder>
-            </TableView>
+                <placeholder>
+                    <Label text="No bets yet. Place one on Markets or during a live game."
+                           style="-fx-text-fill: #AAB2C0;"/>
+                </placeholder>            </TableView>
         </VBox>
     </center>
 </BorderPane>
