@@ -11,35 +11,40 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" spacing="8.0" xmlns:fx="http://javafx.com/fxml"
+<VBox alignment="CENTER" spacing="8.0"
+      style="-fx-background-color: #151922;"
+      xmlns:fx="http://javafx.com/fxml"
       fx:controller="edu.utsa.cs3443.trifecta.SignUpController">
     <padding>
         <Insets bottom="20.0" left="30.0" right="30.0" top="20.0"/>
     </padding>
 
-    <Text text="Create Account">
+    <Text text="Create Account" style="-fx-fill: white;">
         <font><Font size="22.0"/></font>
     </Text>
 
-    <Label text="User Name:"/>
+    <Label text="User Name:" style="-fx-text-fill: white;"/>
     <TextField fx:id="usernameField" promptText="Choose a username"/>
 
-    <Label text="Email:"/>
+    <Label text="Email:" style="-fx-text-fill: white;"/>
     <TextField fx:id="emailField" promptText="you@example.com"/>
 
-    <Label text="Password:"/>
+    <Label text="Password:" style="-fx-text-fill: white;"/>
     <PasswordField fx:id="passwordField" promptText="At least 6 characters"/>
 
-    <Label text="Confirm Password:"/>
+    <Label text="Confirm Password:" style="-fx-text-fill: white;"/>
     <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password"/>
 
-    <Label text="Date of Birth:"/>
+    <Label text="Date of Birth:" style="-fx-text-fill: white;"/>
     <DatePicker fx:id="dobPicker" promptText="MM/DD/YYYY"/>
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Back to Login" onAction="#handleBackToLogin"/>
-        <Button text="Create Account" defaultButton="true" onAction="#handleCreateAccount"/>
-    </HBox>
+        <Button text="Back to Login"
+                onAction="#handleBackToLogin"
+                style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>        <Button text="Create Account"
+                defaultButton="true"
+                onAction="#handleCreateAccount"
+                style="-fx-background-color: #22C55E; -fx-text-fill: white;"/>    </HBox>
 
-    <Text fx:id="messageText" wrappingWidth="320"/>
-</VBox>
+    <Text fx:id="messageText" wrappingWidth="320"
+          style="-fx-fill: #FF6B6B;"/></VBox>

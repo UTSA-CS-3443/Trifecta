@@ -6,59 +6,77 @@
 <?import javafx.scene.text.*?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
+            style="-fx-background-color: #151922;"
             fx:controller="edu.utsa.cs3443.trifecta.WalletController">
-
     <center>
         <HBox spacing="20">
             <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
 
             <VBox spacing="10" HBox.hgrow="ALWAYS">
-                <Label text="Wallet Balance" style="-fx-text-fill: gray;"/>
-                <Label fx:id="walletBalanceLabel" text="\$0.00" style="-fx-font-size: 32; -fx-font-weight: bold;"/>
-
-                <Label text="Add or Withdraw Money" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label text="Wallet Balance"
+                       style="-fx-text-fill: #AAB2C0;"/>
+                <Label fx:id="walletBalanceLabel" text="\$0.00"
+                       style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #22C55E;"/>
+                <Label text="Add or Withdraw Money"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: white;"/>
                 <HBox spacing="8" alignment="CENTER_LEFT">
-                    <ComboBox fx:id="cardCombo" promptText="Choose a card" prefWidth="250"/>
-                    <TextField fx:id="amountField" promptText="Amount" prefWidth="90"/>
-                    <Button text="Deposit" onAction="#handleDeposit"/>
-                    <Button text="Withdraw" onAction="#handleWithdraw"/>
+                    <ComboBox fx:id="cardCombo" promptText="Choose a card" prefWidth="250"
+                              style="-fx-background-color: #252B36; -fx-mark-color: white;"/>
+                    <TextField fx:id="amountField" promptText="Amount" prefWidth="90"
+                               style="-fx-background-color: #252B36; -fx-text-fill: white; -fx-prompt-text-fill: #AAB2C0;"/>
+                    <Button text="Deposit" onAction="#handleDeposit"
+                            style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-background-radius: 6;"/>
+                    <Button text="Withdraw" onAction="#handleWithdraw"
+                            style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>
                 </HBox>
-
-                <Label text="Pay for Bets With" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+                <Label text="Pay for Bets With"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: white;"/>
                 <HBox spacing="8" alignment="CENTER_LEFT">
-                    <ComboBox fx:id="payWithCombo" prefWidth="250"/>
-                    <Button text="Use for Bets" onAction="#handleSetPayWith"/>
+                    <ComboBox fx:id="payWithCombo" prefWidth="250"
+                              style="-fx-background-color: #252B36; -fx-mark-color: white;"/>
+                    <Button text="Use for Bets" onAction="#handleSetPayWith"
+                            style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-background-radius: 6;"/>
                 </HBox>
-                <Text fx:id="moneyMessageText" wrappingWidth="480"/>
-
-                <Label text="Transaction History" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <ListView fx:id="historyList" VBox.vgrow="ALWAYS" style="-fx-font-family: monospace;"/>
+                <Text fx:id="moneyMessageText" wrappingWidth="480"
+                      style="-fx-fill: #FF6B6B;"/>
+                <Label text="Transaction History"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <ListView fx:id="historyList" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family: monospace; -fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-text-background-color: white;"/>
             </VBox>
 
             <VBox spacing="8" prefWidth="300">
-                <Label text="Saved Cards" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <ListView fx:id="cardsList" prefHeight="120"/>
-                <Button text="Remove Selected" onAction="#handleRemoveCard"/>
-
+                <Label text="Saved Cards"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <ListView fx:id="cardsList" prefHeight="120"
+                          style="-fx-background-color: #252B36; -fx-control-inner-background: #252B36; -fx-text-background-color: white;"/>
+                <Button text="Remove Selected" onAction="#handleRemoveCard"
+                        style="-fx-background-color: #343A46; -fx-text-fill: white; -fx-background-radius: 6;"/>
                 <Separator/>
-                <Label text="Add a Card" style="-fx-font-size: 14; -fx-font-weight: bold;"/>
-                <Label text="Name on card"/>
-                <TextField fx:id="cardHolderField"/>
-                <Label text="Card number"/>
-                <TextField fx:id="cardNumberField" promptText="4111 1111 1111 1111"/>
+                <Label text="Name on card" style="-fx-text-fill: white;"/>
+                <TextField fx:id="cardHolderField"
+                           style="-fx-background-color: #252B36; -fx-text-fill: white;"/>
+                <Label text="Card number" style="-fx-text-fill: white;"/>
+                <TextField fx:id="cardNumberField" promptText="4111 1111 1111 1111"
+                           style="-fx-background-color: #252B36; -fx-text-fill: white; -fx-prompt-text-fill: #AAB2C0;"/>
                 <HBox spacing="10">
                     <VBox spacing="4">
-                        <Label text="Expiration"/>
-                        <TextField fx:id="expiryField" promptText="MM/YY" prefWidth="90"/>
+                        <Label text="Expiration" style="-fx-text-fill: white;"/>
+                        <TextField fx:id="expiryField" promptText="MM/YY" prefWidth="90"
+                                   style="-fx-background-color: #252B36; -fx-text-fill: white; -fx-prompt-text-fill: #AAB2C0;"/>
                     </VBox>
                     <VBox spacing="4">
-                        <Label text="CVV"/>
-                        <PasswordField fx:id="cvvField" promptText="123" prefWidth="70"/>
+                        <Label text="CVV" style="-fx-text-fill: white;"/>
+                        <PasswordField fx:id="cvvField" promptText="123" prefWidth="70"
+                                       style="-fx-background-color: #252B36; -fx-text-fill: white; -fx-prompt-text-fill: #AAB2C0;"/>
                     </VBox>
                 </HBox>
-                <Button text="Add Card" onAction="#handleAddCard"/>
-                <Label text="Only the last 4 digits are saved." style="-fx-text-fill: gray;"/>
-                <Text fx:id="cardMessageText" wrappingWidth="290"/>
+                <Button text="Add Card" onAction="#handleAddCard"
+                        style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-background-radius: 6;"/>
+                <Label text="Only the last 4 digits are saved."
+                       style="-fx-text-fill: #AAB2C0;"/>
+                <Text fx:id="cardMessageText" wrappingWidth="290"
+                      style="-fx-fill: #FF6B6B;"/>
             </VBox>
         </HBox>
     </center>
